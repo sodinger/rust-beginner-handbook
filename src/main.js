@@ -89,7 +89,7 @@ function loadState() {
 }
 
 let state = loadState();
-let scrollObserver = null;
+let activeOutlineKey = '';
 let progressSaveTimer = null;
 
 marked.setOptions({
@@ -368,11 +368,7 @@ async function openExternalLink(url) {
 }
 
 function renderOutline() {
-  if (scrollObserver) {
-    scrollObserver.disconnect();
-    scrollObserver = null;
-  }
-
+  activeOutlineKey = '';
   const headings = [...dom.content.querySelectorAll('h2, h3')];
   dom.outlineNav.innerHTML = '';
 
@@ -399,30 +395,58 @@ function renderOutline() {
     dom.outlineNav.appendChild(link);
   });
 
+  updateOutlineActive();
+}
+
+function ensureOutlineLinkVisible(link) {
+  const scroller = dom.outlineScroll;
+  if (!scroller || !link) return;
+
+  const scrollerRect = scroller.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  const padding = 12;
+
+  if (linkRect.top < scrollerRect.top + padding) {
+    scroller.scrollTop -= scrollerRect.top + padding - linkRect.top;
+  } else if (linkRect.bottom > scrollerRect.bottom - padding) {
+    scroller.scrollTop += linkRect.bottom - (scrollerRect.bottom - padding);
+  }
+}
+
+function updateOutlineActive() {
   const links = [...dom.outlineNav.querySelectorAll('.outline-link')];
+  const headings = [...dom.content.querySelectorAll('h2, h3')];
+  if (!links.length || !headings.length) return;
 
-  scrollObserver = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+  const scroller = dom.contentScroll;
+  const scrollerRect = scroller.getBoundingClientRect();
+  const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+  const atBottom = maxScroll > 0 && maxScroll - scroller.scrollTop <= 2;
 
-      if (!visible.length) return;
+  let activeIndex = 0;
 
-      const activeId = visible[0].target.id;
-      links.forEach((link, index) => {
-        const active = headings[index]?.id === activeId;
-        link.classList.toggle('is-active', active);
-      });
-    },
-    {
-      root: dom.contentScroll,
-      rootMargin: '0px 0px -72% 0px',
-      threshold: 0,
-    },
-  );
+  if (atBottom) {
+    // 滚动到正文最底部时，最后一个标题可能无法进入视口顶部的高亮区，直接高亮最后一项。
+    activeIndex = headings.length - 1;
+  } else {
+    const zoneBottom = scrollerRect.top + scrollerRect.height * 0.28;
+    headings.forEach((heading, index) => {
+      if (heading.getBoundingClientRect().top <= zoneBottom) {
+        activeIndex = index;
+      }
+    });
+  }
 
-  headings.forEach((heading) => scrollObserver.observe(heading));
+  links.forEach((link, index) => {
+    link.classList.toggle('is-active', index === activeIndex);
+  });
+
+  const activeLink = links[activeIndex];
+  const activeKey = activeLink ? activeLink.getAttribute('href') || String(activeIndex) : '';
+  if (activeLink && activeKey !== activeOutlineKey) {
+    activeOutlineKey = activeKey;
+    ensureOutlineLinkVisible(activeLink);
+  }
 }
 
 function updateFavoriteButton() {
@@ -701,6 +725,7 @@ function bindEvents() {
   });
 
   dom.contentScroll.addEventListener('scroll', () => {
+    updateOutlineActive();
     updateProgressBar();
     window.clearTimeout(progressSaveTimer);
     progressSaveTimer = window.setTimeout(saveCurrentProgress, 250);
