@@ -736,7 +736,7 @@ function bindEvents() {
   document.addEventListener('keydown', (event) => {
     const isMod = event.ctrlKey || event.metaKey;
 
-    if (isMod && event.key.toLowerCase() === 'k') {
+    if (isMod && event.key.toLowerCase() === 'f') {
       event.preventDefault();
       dom.searchInput.focus();
       dom.searchInput.select();
