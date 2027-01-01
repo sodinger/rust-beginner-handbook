@@ -133,6 +133,7 @@ export function searchChapters(query) {
       };
     })
     .filter(Boolean)
-    .sort((a, b) => b.score - a.score || a.order - b.order)
+    // 搜索结果按章节顺序展示，保持与左侧目录一致。
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'zh-CN'))
     .slice(0, 20);
 }
