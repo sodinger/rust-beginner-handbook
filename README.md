@@ -4,7 +4,17 @@
 
 作者：Sodinger
 
+当前版本：**v1.0.0**（2027-01-01 正式发布）
+
 仓库地址：<https://github.com/sodinger/rust-beginner-handbook>
+
+## 下载安装
+
+Windows 安装包见 [GitHub Release v1.0.0](https://github.com/sodinger/rust-beginner-handbook/releases/tag/v1.0.0)：
+
+- `Rust小白手册_1.0.0_x64-setup.exe`
+
+当前安装包未做代码签名，Windows SmartScreen 可能提示“未知发布者”，选择“更多信息 → 仍要运行”即可。应用不提供自动更新，后续版本需从 GitHub Releases 手动下载。
 
 ## 功能
 
@@ -75,7 +85,7 @@ npm run tauri build
 默认生成 NSIS 安装包，位置类似：
 
 ```text
-src-tauri\target\release\bundle\nsis\Rust小白手册_1.1.0_x64-setup.exe
+src-tauri\target\release\bundle\nsis\Rust小白手册_1.0.0_x64-setup.exe
 ```
 
 当前项目配置为当前用户安装，不需要管理员权限。

@@ -1,6 +1,6 @@
 [package]
 name = "rust-beginner-handbook"
-version = "1.1.0"
+version = "1.0.0"
 description = "Rust 小白手册桌面端"
 authors = ["Sodinger"]
 edition = "2021"
