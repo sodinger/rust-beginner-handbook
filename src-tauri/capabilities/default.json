@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Rust 小白手册默认窗口权限",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

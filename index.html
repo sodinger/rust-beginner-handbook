@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Rust 小白手册桌面端" />
+    <title>Rust 小白手册</title>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">R</div>
+          <div class="brand-text">
+            <strong>Rust 小白手册</strong>
+            <span>从零开始，边读边练</span>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜索章节、关键字、代码…"
+            autocomplete="off"
+          />
+          <kbd>Ctrl K</kbd>
+        </div>
+
+        <div class="sidebar-tools">
+          <button class="chip is-active" id="allChaptersBtn" type="button">全部章节</button>
+          <button class="chip" id="favoriteChaptersBtn" type="button">★ 我的收藏</button>
+        </div>
+
+        <button class="continue-card" id="continueCard" type="button" hidden>
+          <span class="continue-label">继续阅读</span>
+          <strong id="continueTitle">准备开始</strong>
+          <span class="continue-meta">
+            <span id="continueMeta">0%</span>
+            <span class="continue-track"><i id="continueProgressBar"></i></span>
+          </span>
+        </button>
+
+        <nav class="chapter-nav" id="chapterNav" aria-label="章节目录"></nav>
+
+        <section class="search-panel" id="searchPanel" hidden>
+          <div class="search-panel-title" id="searchPanelTitle">搜索结果</div>
+          <div id="searchResults"></div>
+        </section>
+
+        <div class="sidebar-footer">
+          <span id="completionCount">0/0 已读完</span>
+          <span id="chapterCount">0 章</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn" id="toggleSidebarBtn" type="button" title="显示/隐藏目录">☰</button>
+          <div class="breadcrumb" id="breadcrumb">准备开始</div>
+          <div class="top-actions">
+            <button class="ghost-btn" id="completeCurrentBtn" type="button">○ 标记读完</button>
+            <button class="ghost-btn" id="favoriteCurrentBtn" type="button">☆ 收藏本章</button>
+
+            <div class="settings-menu">
+              <button class="icon-btn" id="settingsBtn" type="button" title="阅读设置">Aa</button>
+              <div class="settings-popover" id="settingsPopover" role="dialog" aria-label="阅读设置" hidden>
+                <div class="settings-head">
+                  <strong>阅读设置</strong>
+                  <button class="settings-reset" id="resetSettingsBtn" type="button">恢复默认</button>
+                </div>
+
+                <label class="setting-row" for="fontSizeRange">
+                  <span>字号</span>
+                  <output id="fontSizeValue">16px</output>
+                  <input id="fontSizeRange" type="range" min="14" max="22" step="1" value="16" />
+                </label>
+
+                <label class="setting-row" for="lineHeightRange">
+                  <span>行距</span>
+                  <output id="lineHeightValue">1.82</output>
+                  <input id="lineHeightRange" type="range" min="1.5" max="2.2" step="0.02" value="1.82" />
+                </label>
+
+                <label class="setting-row" for="contentWidthRange">
+                  <span>正文宽度</span>
+                  <output id="contentWidthValue">820px</output>
+                  <input id="contentWidthRange" type="range" min="680" max="1000" step="10" value="820" />
+                </label>
+              </div>
+            </div>
+
+            <button class="icon-btn" id="themeToggleBtn" type="button" title="切换深浅色">🌙</button>
+          </div>
+          <div class="reading-progress-track">
+            <span id="readingProgressBar"></span>
+          </div>
+        </header>
+
+        <div class="content-scroll" id="contentScroll">
+          <article class="content" id="content" tabindex="-1"></article>
+
+          <div class="pager">
+            <button class="pager-btn" id="prevChapterBtn" type="button">
+              <span>上一章</span>
+              <strong id="prevChapterTitle">没有了</strong>
+            </button>
+            <button class="pager-btn pager-next" id="nextChapterBtn" type="button">
+              <span>下一章</span>
+              <strong id="nextChapterTitle">开始阅读</strong>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="outline-panel" id="outlinePanel">
+        <div class="outline-title">本章大纲</div>
+        <nav id="outlineNav" aria-label="本章大纲"></nav>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
