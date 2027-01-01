@@ -1,6 +1,6 @@
 ---
 title: 流程控制与常用集合
-group: 基础语法
+group: 核心概念
 order: 6
 ---
 

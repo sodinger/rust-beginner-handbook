@@ -1,6 +1,6 @@
 # Rust 小白手册桌面端
 
-基于 **Tauri 2 + Vite + 原生 JavaScript** 的 Rust 入门手册桌面应用。内置 12 章教程，支持全文搜索、收藏、阅读进度恢复、本章大纲、代码复制和深浅色主题。
+基于 **Tauri 2 + Vite + 原生 JavaScript** 的 Rust 入门手册桌面应用。内置 17 章教程（12 章基础正文 + 2 章进阶实战 + 3 章附录），支持全文搜索、收藏、阅读进度恢复、本章大纲、代码复制和深浅色主题。
 
 作者：Sodinger
 
@@ -95,7 +95,7 @@ rust-beginner-handbook/
 │       └── chapters/
 │           ├── 01-welcome.md
 │           ├── ...
-│           └── 12-common-pitfalls-next-steps.md
+│           └── 17-appendix-reference.md
 └── src-tauri/
     ├── Cargo.toml
     ├── build.rs
@@ -110,19 +110,19 @@ rust-beginner-handbook/
 在 `src/content/chapters/` 中新增 Markdown 文件，例如：
 
 ```text
-13-async-basics.md
+18-ownership-patterns.md
 ```
 
 文件开头添加元信息：
 
 ```markdown
 ---
-title: 异步编程入门
-group: 进阶入门
-order: 13
+title: 所有权常见模式
+group: 进阶与总结
+order: 18
 ---
 
-# 异步编程入门
+# 所有权常见模式
 
 正文……
 ```
