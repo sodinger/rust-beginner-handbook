@@ -1,5 +1,6 @@
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
+import { openUrl } from '@tauri-apps/plugin-opener';
 import './styles/main.css';
 import { chapters, getChapter, searchChapters } from './content/index.js';
 
@@ -41,6 +42,7 @@ const dom = {
   content: $('content'),
   readingProgressBar: $('readingProgressBar'),
   outlinePanel: $('outlinePanel'),
+  outlineScroll: $('outlineScroll'),
   outlineNav: $('outlineNav'),
   prevBtn: $('prevChapterBtn'),
   nextBtn: $('nextChapterBtn'),
@@ -345,6 +347,23 @@ async function copyText(text) {
     return ok;
   } catch {
     return false;
+  }
+}
+
+async function openExternalLink(url) {
+  if (!url) return;
+
+  try {
+    await openUrl(url);
+    return;
+  } catch {
+    // 非 Tauri 环境（例如纯浏览器调试）回退到浏览器默认行为。
+  }
+
+  if (url.startsWith('mailto:')) {
+    window.location.href = url;
+  } else {
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 }
 
@@ -664,6 +683,13 @@ function bindEvents() {
     }
   });
 
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[data-external]');
+    if (!link) return;
+    event.preventDefault();
+    openExternalLink(link.getAttribute('href'));
+  });
+
   dom.themeToggleBtn.addEventListener('click', () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     applyTheme();
@@ -716,7 +742,7 @@ function bindEvents() {
 
 /* 自绘常驻滚动条：不依赖系统原生滚动条（Windows 11 / WebView2 下会自动隐藏） */
 function initCustomScrollbars() {
-  const scrollers = [dom.chapterNav, dom.searchPanel, dom.contentScroll, dom.outlinePanel].filter(Boolean);
+  const scrollers = [dom.chapterNav, dom.searchPanel, dom.contentScroll, dom.outlineScroll].filter(Boolean);
   const scrollbars = [];
   let scheduled = false;
 
