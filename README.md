@@ -12,7 +12,7 @@
 
 Windows 安装包见 [GitHub Release v1.0.0](https://github.com/sodinger/rust-beginner-handbook/releases/tag/v1.0.0)：
 
-- `Rust小白手册_1.0.0_x64-setup.exe`
+- `RustBeginnerHandbook_1.0.0_x64-setup.exe`（本地构建产物文件名为 `Rust小白手册_1.0.0_x64-setup.exe`）
 
 当前安装包未做代码签名，Windows SmartScreen 可能提示“未知发布者”，选择“更多信息 → 仍要运行”即可。应用不提供自动更新，后续版本需从 GitHub Releases 手动下载。
 
